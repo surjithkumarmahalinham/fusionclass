@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<messages>
+<section name='databasesection'>
+	<node key='NO_DATA_FOUND'>
+		<value>the error is no data found</value>
+		<comment>commentfor nodatafound</comment>
+	</node>
+	<node key='NO_TABLE_FOUND'>
+		<value>the error is no table found</value>
+		<comment>commentfor notablefound</comment>
+	</node>
+</section>
+<section name='common'>
+	<node key='NO_RECORD_EXIST'>
+		<value>the error is no record exist</value>
+		<comment>commentfor no recordexist</comment>
+	</node>
+	<node key='NO_DATA_FOUND_FOR'>
+		<value>No data found for {0}</value>
+		<comment>commentfor nodatafound</comment>
+	</node>
+	<node key='UNABLE_TO_LOAD_DATA_FOR'>
+		<value>Unable to load data for {0}</value>
+		<comment>commentfor nodatafound</comment>
+	</node>
+	<node key='USER_DEACTIVE'>
+		<value>This account has been de-activated</value>
+		<comment>commentfor nodatafound</comment>
+	</node>
+	<node key='INVALID_USER'>
+		<value>Invalid Email or Password entered</value>
+		<comment>commentfor nodatafound</comment>
+	</node>
+	<node key='EMPTY_LOGIN'>
+		<value>Please enter Email/Password.</value>
+		<comment>commentfor nodatafound</comment>
+	</node>
+	<node key='UNABLE_TO_UPDATE_DATA_FOR'>
+		<value>Unable to update data for {0}</value>
+		<comment>commentfor nodatafound</comment>
+	</node>
+	<node key='UNABLE_TO_INSERT_DATA_FOR'>
+		<value>Unable to insert data for {0}</value>
+		<comment>commentfor nodatafound</comment>
+	</node>
+	<node key='ERR_DB_EXECUTING_QRY'>
+		<value>Error while executing Database query</value>
+		<comment></comment>
+	</node>
+	<node key='INVALID_ZIP'>
+		<value>Invalid Zip</value>
+		<comment></comment>
+	</node>
+	<node key='CHECK_ERRORS'>
+		<value>Please check the following errors:</value>
+		<comment></comment>
+	</node>
+	<node key='CANNOT_EMPTY'>
+		<value>cannot be empty</value>
+		<comment></comment>
+	</node>
+	<node key='BLOG_USERNAME_ALREADY_USED'>
+		<value>The username '{0}' has already been used.</value>
+		<comment></comment>
+	</node>
+</section>
+</messages>

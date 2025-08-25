@@ -1,0 +1,189 @@
+<?php
+############################################################################
+# ORGANIZATION : SIFY TECHNOLOGIES LIMITED
+# DEVELOPED BY : KARUPPAIAH.R
+# DATE		   : WEDNESDAY, SEB 16 2009
+# DESCRIPTION  : EMAL CLASS
+############################################################################
+
+include_once(ROOTPATH."classes/email/phpxml/phpxml.php");
+include_once(ROOTPATH."classes/email/mime/htmlMimeMail.php");
+include_once(ROOTPATH."classes/email/mime/mimetype.php");
+
+//directory to store attachments files, files will be deleted after mail has been sent
+$uploaddir = ROOTPATH."classes/email/attachment/";
+
+class Mail extends DBObject
+{
+	var $dblink;
+	var $msg_data;
+	var $db;
+	var $dbConnection;
+
+	function Mail()
+	{
+		$msg_data = array();
+	}
+
+	function ParseTemplate($TemplateName)
+	{
+		$template_content = array();
+		$template_content = MakeXMLTree($TemplateName);
+
+		return $template_content;
+	}
+
+	function InsertItem(&$MsgData, $VarName, $TableName='', $FieldName='', $PKName='', $PKValue='', $Value='')
+	{
+
+		$MsgData = str_replace($VarName, $Value, $MsgData);
+		
+		 
+
+	}
+
+	function SendMail($to, $from, $subject, $message, $filename='', $cc='', $bcc='', $img='',$format=1,&$ConnObject =null,$dear=null,$regards=null)
+	{
+
+		 
+		$mime_mail = new htmlMimeMail();
+		$mime_type = new MimeType();
+
+		//Set source address
+		$mime_mail->setFrom($from);
+
+		//Set subject
+		$this->InsertItem($subject, "#site_name#",  "", "", "", "", "Fusion");
+		$mime_mail->setSubject($subject);
+
+		if ('' != $img)
+		{
+			$img_FileName = $mime_mail->getFile($img);
+			$mime_mail->addHtmlImage($img_FileName, basename($img));
+		}
+
+		//Set message body
+		if(2 == $format ){
+			$strMail = file_get_contents(ROOTPATH."classes/email/email_tpl_wel.htm");
+		}else if(1 == $format) {
+			$strMail = file_get_contents(ROOTPATH."classes/email/email_tpl.htm");
+		};
+
+		$this->InsertItem($strMail, "{mail_header_text}",  "", "", "", "", $subject);
+
+		$this->InsertItem($strMail, "{site_url}",  "", "", "", "", LINK_PATH);
+		$this->InsertItem($strMail, "{header_image}",  "", "", "", "", "images/com_logo.gif");
+
+		$this->InsertItem($strMail, "{grey_image}",  "", "", "", "", $custobj->CUSTOMER_NAME);
+		if($dear != null) $this->InsertItem($strMail, "{dear}",  "", "", "", "", $dear);
+		$this->InsertItem($strMail, "{mail_message}",  "", "", "", "", $message);
+		if($regards != null) $this->InsertItem($strMail, "{regards}",  "", "", "", "", $regards);
+		$this->InsertItem($strMail, "{mail_footer_text}",  "", "", "", "", "Copyright ©2010. Sify Technologies Limited. All rights reserved.");
+		$this->InsertItem($strMail, "#start_font#",  "", "", "", "", "<font face='verdana' size='10px'>");
+		$this->InsertItem($strMail, "#end_font#",  "", "", "", "", "</font>");
+		$this->InsertItem($strMail, "#start_dear#",  "", "", "", "", "<span class='dear'>");
+		$this->InsertItem($strMail, "#end_dear#",  "", "", "", "", "</span>");
+		$this->InsertItem($strMail, "#start_regards#",  "", "", "", "", "<span class='regards'>");
+		$this->InsertItem($strMail, "#end_regards#",  "", "", "", "", "</span>");
+		$this->InsertItem($strMail, "#site_name#",  "", "", "", "", "Sify");
+		$this->InsertItem($strMail, "#br#", "", "", "", "", "<br>");
+		$this->InsertItem($strMail, "#tabStart#", "", "", "", "",'<table cellpadding="1" width="750px;" cellspacing="2" border="0">');
+		$this->InsertItem($strMail, "#tabEnd#", "", "", "", "",'</table>');
+		$this->InsertItem($strMail, "#trStart#", "", "", "", "",'<tr bgcolor="#eeeeee">');
+		$this->InsertItem($strMail, "#trEnd#", "", "", "", "",'</tr>');
+		$this->InsertItem($strMail, "#tdStart#", "", "", "", "",'<td width="50%">');
+		$this->InsertItem($strMail, "#tdEnd#", "", "", "", "",'</td>');
+		
+		if($ConnObject != null ){	
+			
+		$content  = $this->ParseTemplate(ROOTPATH."classes/email/alert_message.xml");
+		$this->InsertItem($strMail, "#clientName#", "", "", "", "",$ConnObject->CUSTOMER_NAME);
+		$this->InsertItem($strMail, "#custID#", "", "", "", "",$ConnObject->CUSTOMER_NO);
+		$this->InsertItem($strMail, "#linkID#", "", "", "", "",$ConnObject->LINK_ID);		
+		$this->InsertItem($strMail, "#implLoc#", "", "", "", "",$ConnObject->CITY);		
+		$this->InsertItem($strMail, "#SerType#", "", "", "", "",$ConnObject->OPG_FORM_CONTEXT);
+		$this->InsertItem($strMail, "#serCat#", "", "", "", "",$ConnObject->CUSTOMER_TYPE);
+		$this->InsertItem($strMail, "#amendAct#", "", "", "", "",$ConnObject->ACTIVITY);
+		$this->InsertItem($strMail, "#lastMail#", "", "", "", "",$ConnObject->LINK_LAST_MILE);
+
+		}
+		//return $mime_mail;
+
+		//		$tm = microtime();
+		$hndl = fopen(ROOTPATH."mail.html", "a+");
+		fwrite($hndl, $strMail);
+		fclose($hndl);
+
+		//$text = $mime_mail->getFile($text_filepath);
+		//$html = $mime_mail->getFile($html_filepath);
+
+
+
+		$mime_mail->setHtml($strMail, null, FUSIONPAGE::$imagePath);
+
+
+		//$mime_mail->setText($message);
+		//-- $mime_mail->setHtml($message);
+
+		if('' != $filename)
+		{
+			foreach($filename as $val)
+			{
+				for($i=0; $i<count($val); $i++)
+				{
+					if ("" != trim($val[$i]['filename']))
+					{
+						if(file_exists($val[$i]['file']))
+						{
+							$attachment = $mime_mail->getFile($val[$i]['file']);
+							$mime_mail->addAttachment($attachment, $val[$i]['filename'], $mime_type->getType($val[$i]['filename']));
+						}
+						else
+						{
+							echo "Error: File doesn't exist.<br>";
+						}
+					}
+				}
+			}
+		}
+
+		//Set cc
+		if (isset($cc) && "" != trim($cc))
+		{
+			$mime_mail->setCc($cc);
+		}
+		//Set bcc
+		if (isset($bcc) && "" != trim($bcc))
+		{
+			$mime_mail->setBcc($bcc);
+		}
+
+		//Send mail
+		$toArray = explode(",",trim($to));
+		if (0 == count($toArray))
+		{
+			$toArray = array($to);
+		}
+
+		//$result = $mime_mail->send(array($to));
+		//$result = $mime_mail->send($toArray,'smtp');
+
+		$result = $mime_mail->send($toArray);
+
+		//unlink($text_filepath);
+		//unlink($html_filepath);
+		 
+		
+
+		/*-----------------------------------------------------------------------------------------------------------*/
+		// FUNCTION IMPLEMENTED IN COMMON FUNCTION CLASS fus_common_function.php 
+
+		if($mime_mail->html) $m_result = SendMailByDB($subject,$to,$from,$cc,$mime_mail->html);
+		
+		return true;
+	/*-----------------------------------------------------------------------------------------------------------*/
+
+	}
+
+}  //end class Mail
+

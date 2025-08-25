@@ -1,0 +1,213 @@
+<?php
+
+############################################################################
+# ORGANIZATION : SIFY TECHNOLOGIES LIMITED, Chennai
+# DEVELOPED BY : R.Vetrithilagam
+# DATE	       : 19/10/2009
+# DESCRIPTION  : FUS_CONNECTIVITY_CPE MASTER CLASS
+############################################################################
+include_once(ROOTPATH."db/oracledbobject.class.php");
+
+class FUS_CONN_IMPL_CPE extends DBObject
+{
+	var $FCIC_ID;
+	var $FCIC_WANIP;
+	var $FCIC_LOOPBACKIP;
+	var $FCIC_L2TP;
+	var $FCIC_LNSIP;
+	var $FCIC_HYPER_IP;
+	var $FCIC_FRAMED_IP;
+	var $FCIC_DIALED_ID;
+	var $FCIC_DIAL_PWD;
+	var $FCIC_TERMIN_PEIP;
+	var $FCIC_TERMIN_PEINTER;
+	var $FCIC_VLANID;
+	var $FCIC_ADDITIONAL_VLANID;
+	var $FCIC_VRF;
+	var $FCIC_RD;
+	var $FCIC_RT;
+	var $FCIC_VCID;
+	var $FCIC_REMOTE_PEIP;
+	var $FCIC_IPALLOC_REMARKS;
+	var $FCIC_LINKCONF_REMARKS;
+	var $FCIC_LINKCONF_UPDATEDON;
+	var $FCIC_LINK_ASSIGN_REMARKS;
+	var $FCIC_IPALLOC_CREATEDON;
+	var $FCIC_IPALLOC_CREATEDBY;
+	var $FCIC_LINK_ASSIGNEDBY;
+	//var $FCIC_LINK_ASSIGNEDON;
+	var $FCIC_LINK_ASSIGNEDNAME;
+	var $FCIC_ACTIVE_STATUS;
+	var $FCIC_FLOW_STATUS;
+	var $FCI_ID;
+	
+
+	function FUS_CONN_IMPL_CPE($FCIC_ID=null)
+	{
+		parent::DBObject("FUS_CONN_IMPL_CPE", array("FCIC_ID"));
+		$result = null;
+		if (null != $FCIC_ID)
+		{
+			$this->FCIC_ID = $FCIC_ID;
+			$result = $this->Load($this->FCIC_ID);
+		}
+
+		return $result;
+	}
+
+	function Load($FCIC_ID)
+	{
+		if ($loadedcbcusers = $this->LoadByPK(array($FCIC_ID)))
+		{
+			$this->SetValuesToMembers($loadedcbcusers[0]);
+			return true;
+		}
+		else
+		{
+			return false;
+		}
+	}
+
+	
+	function Insert()
+	{
+		$this->SetAllTableFields();
+		$insertedId = 0;
+
+		$success = $this->InsertRecord($this->GetValuesFromFields(), $insertedId);
+
+
+		//		if (!$success)	return false;
+		//
+		//		$this->FCIC_ID = $insertedId;
+
+		return $success;
+	}
+
+
+	function Update($valuesArray=null)
+	{
+		$this->SetAllTableFields();
+		if (null == $valuesArray)  $valuesArray = $this->GetValuesFromFields();
+
+		$result = $this->UpdateByPK(array($this->FCIC_ID), $valuesArray, $rowsUpdated);
+
+		if (!$result) return false;
+
+		$this->Load($this->FCIC_ID);
+
+		return $result;
+	}
+
+
+	function Delete($FCIC_ID=null)
+	{
+		if (null != $FCIC_ID)
+		{
+			$result = $this->DeleteByPK(array($FCIC_ID),$rowsDeleted);
+
+
+			if (!$result) return false;
+			return $result;
+		}
+	}
+
+	function SetValuesToMembers($fieldValuePair)
+	{
+		foreach($fieldValuePair as $key => $value)
+		{
+			$this->$key = $value;
+		}
+	}
+
+
+	function SetAllTableFields()
+	{
+		if (null == $this->fieldsArray)
+		{
+			$this->fieldsArray = array(	"FCIC_ID",
+			"FCIC_WANIP",
+			"FCIC_LOOPBACKIP",
+			"FCIC_L2TP",
+			"FCIC_LNSIP",
+			"FCIC_HYPER_IP",
+			"FCIC_FRAMED_IP",
+			"FCIC_DIALED_ID",
+			"FCIC_DIAL_PWD", 
+			"FCIC_TERMIN_PEIP",
+			"FCIC_TERMIN_PEINTER",
+			"FCIC_VLANID",
+			"FCIC_ADDITIONAL_VLANID",
+			"FCIC_VRF",
+			"FCIC_RD",
+			"FCIC_RT",
+			"FCIC_VCID",
+			"FCIC_REMOTE_PEIP",
+			"FCIC_IPALLOC_REMARKS",
+			"FCIC_LINKCONF_REMARKS",
+			"FCIC_LINKCONF_UPDATEDON",
+			"FCIC_LINK_ASSIGN_REMARKS",
+			"FCIC_IPALLOC_CREATEDON",
+			"FCIC_IPALLOC_CREATEDBY",
+			"FCIC_LINK_ASSIGNEDBY",
+			//"FCIC_LINK_ASSIGNEDON",
+			"FCIC_LINK_ASSIGNEDNAME",
+			"FCIC_ACTIVE_STATUS",
+			"FCIC_FLOW_STATUS",
+			"FCI_ID");
+		}
+	}
+
+
+	function SetMemberValues($fieldValuesArray)
+	{
+		if (!empty($fieldValuesArray) > 0)
+		{
+			foreach ($fieldValuesArray as $field => $value)
+			{
+				$this->$field = $value;
+			}
+		}
+	}
+	
+	function LoadByCPEEng()
+	{
+		$query = "SELECT c.FUA_LOGINNAME FROM FUS_GRP_MOD_USERMAPPING a, FUS_GROUP_MASTER b, FUS_USER_APPMASTER c WHERE a.FGMU_GROUP_ID=b.FGM_GID AND b.FGM_GNAME='CONNECTIVITY-CPELINK' AND a.FGMU_USER_ID=c.FUA_USERID AND a.FGMU_STATUS='Y' AND b.FGM_GSTATUS='Y' AND c.FUA_STATUS='Y'";
+
+		return DB::ExecuteQuery($query);
+	}
+		
+	
+	function UpdateCPEmove($fciID)
+	{
+						
+		$query = "UPDATE FUS_CONN_IMPL SET MOVE_CPE_STATUS='Y' WHERE FCI_ID='".$fciID."'";
+			
+		return DB::ExecuteQuery($query);
+
+	}
+
+	function LoadByCPEPID($fciID)
+	{
+		$query = "SELECT FCIC_ID FROM FUS_CONN_IMPL_CPE WHERE FCI_ID='".$fciID."'";
+
+		return DB::ExecuteQuery($query);
+	} 
+
+	
+	function LoadByFeaDetail($fciID,$fID)
+	{
+		
+		if($fID !='')
+		{
+			 $query = "SELECT A.*, B.*, C.* FROM FUS_LINK_CONNECTIVITY A,FUS_CONN_IMPL B, FUS_CONN_IMPL_CPE C WHERE A.LINK_ID = B.FCI_LINKID AND B.FCI_ID = C.FCI_ID AND C.FCIC_ID='".$fID."'";
+		}
+		else
+		{
+			 $query = "SELECT A.*, B.* FROM FUS_LINK_CONNECTIVITY A,FUS_CONN_IMPL B WHERE A.LINK_ID = B.FCI_LINKID AND B.FCI_ID='".$fciID."'";
+		}
+		
+
+		return DB::ExecuteQuery($query);
+	}
+}

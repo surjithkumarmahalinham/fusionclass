@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<msg>
+<subject>
+Thank You For Reporting a Bug
+</subject>
+
+<body>
+#start_font#
+Dear #varName#,
+#br#
+#br#
+We have received your comments and appreciate your taking the time to notify us about this problem.
+#br#
+#br#
+A Sify Technologies staff member will review your email and if necessary,  will reply within 24 hours. Thanks again for helping Sify Technologies provide the first open and free marketplace in the industry.
+#br#
+#br#
+Sincerely,
+#br#
+#br#
+Sify Technologies Limited
+#br#
+#Siteurl#
+#end_font#
+</body>
+
+</msg>

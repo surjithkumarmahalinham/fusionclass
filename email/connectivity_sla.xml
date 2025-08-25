@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<msg>
+<subject>
+#clientSubName#
+</subject>
+ 
+<body>z
+#br#
+This is an automated message regarding SLA. #br# #br#
+The #bold##sla##bold1# has been - #bold##slaStatus##bold1#
+ #br#
+ #br# 
+</body> 
+</msg>

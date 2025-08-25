@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<msg>
+<subject>
+#clientSubName# 
+</subject>
+
+<body>
+#br#
+#br#
+This is regarding Permanent Disconnection through FUSION.
+#br#
+The link has been disconnected by CPE.  
+#br# 
+#br#
+</body>
+
+</msg>

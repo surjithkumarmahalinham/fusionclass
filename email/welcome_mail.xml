@@ -1,0 +1,85 @@
+<?xml version="1.0"?>
+<msg>
+<subject>
+Sify Project Welcome Letter
+</subject>
+
+<body>
+#start_font#
+#sb#Date : #eb# #date#,
+#br#
+#sb#Account#:#eb# #acNo#
+#br#
+#sb#Sify Order#:#eb# #sifyOrder#
+#br#
+#sb#Purchase Order Reference: #eb##purOrder#
+#br#
+#br# 
+#br# 
+#sb#Dear#eb# 	#varName#
+#br#
+#br#
+Thank you for your recent order. Sify appreciates the opportunity to support your business needs and it is our goal to provide industry-leading services. I, being the Service Delivery Manager assigned to your order and it is my responsibility to deliver as per the specification and would like to give a brief of our project approach.
+#br#
+#br#
+#sb#The Project Life cycle:#eb#
+#br# 
+#br# 
+1. Project Scope Document (PSD).
+#br#
+#br#
+Project Scope document contains broad deliverables, supporting documents, project schedule and resource plan. The project delivery will start based on the formal acceptance of the Project Scope Document.
+#br#
+#br#
+2. Project Plan: A detailed project plan will be prepared and shared based on PSD
+#br#
+#br#
+3. Project review would be scheduled at a mutually acceptable frequency. Status of the project would be made available to all stake holders during the review.
+#br#
+#br#
+4. Project Closure: Formal project closure would be done once the deliverables are met by validating the link performance details online guided by our Project Manager. The Access details would be mailed to you by Sify Project Management Office (PMO) and an Installation report will be made available for a formal signoff. Sify Support procedure and escalation chart will be submitted to the customer at this phase.
+#br#
+#br#
+#sb# Notes: #eb#
+#br#
+#br#
+#sul_disc#
+#sli#
+Project Guidelines document and site readiness checklist are attached for your reference.
+#eli#
+#eul#
+#br#
+#sul_disc#
+#sli#
+Project Communication: Any regular project communication can be addressed to the following email IDs. Apart from this, any escalations if required are welcome to Sify's management as per the attached escalation matrix.
+#eli#
+#eul#
+#br#
+#sul_circle#
+#sli# 
+#mail_1# nilesh.surve@sifycorp.com.#e_mail#
+#eli#
+#eul#
+#br#
+#sul_circle#
+#sli# 
+#mail_2# Sify.entprojects@sifycorp.com.#e_mail# 
+#eli#
+#eul#
+#br#
+#br#
+Sify Service Delivery team requests your support for the successful completion of the project.
+#br#
+#br#
+Once again we thank you for partnering with Sify and we appreciate your business and long term association.
+#br#
+#br#
+#sb#Thanks and Regards,#eb#
+#br#
+#br#
+#sdmName#
+#br#
+Service Delivery Manager
+#end_font#
+</body>
+</msg>

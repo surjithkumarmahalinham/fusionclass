@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<msg>
+<subject>
+#clientSubName#
+</subject>
+ 
+<body>
+#br#
+#br#
+
+The below link has been accepted for support commencement with Deviation "#sb##category##eb#"  and Service Impact as  "#sb##MajorMinor##eb#" .
+#br#
+You are requested to coordinate with Support group on this issue.
+ 
+#br#
+#br#
+</body> 
+</msg>

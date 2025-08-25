@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<msg>
+<subject>
+#clientSubName#
+</subject>
+ 
+<body>
+#br#
+#br#
+
+This is an automated message regarding assigning of case to the RSDE Engg. 
+ 
+#br#
+#br#
+</body> 
+</msg>

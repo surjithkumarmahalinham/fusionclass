@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<msg>
+<subject>
+New User Activation  - FUSION
+</subject>
+
+<body>
+#start_font#
+Dear #varUserID#,
+#br#
+#br#
+Your ID has been activated in Sify Fusion site.
+#br#
+#br#
+Now you will be able to login and start using the site.
+#br#
+#br#
+You may kindly send the roles, responsibilities and location details to fusion.support@sifycorp.com, to enable us to map these information and provide complete access to the module.
+#br#
+#br#
+#br#
+#br#
+With Best Regards,
+#br#
+Fusion Support
+#br#
+Sify Technologies Limited.
+#br#
+#end_font#
+</body>
+
+</msg>

@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<msg>
+<subject>
+New User Activation Request - FUSION
+</subject>
+
+<body>
+#start_font#
+Dear Team,
+#br#
+#br#
+I have registered in FUSION Site, So kindly activate my account.
+#br#
+#br#
+User ID: #varUserID# 
+#br#
+Emp.ID:  #varEmpID# 
+#br#
+#br#
+With Best Regards,
+#br#
+#varUserID# 
+#br#
+Sify Technologies Limited.
+#br#
+#end_font#
+</body>
+
+</msg>

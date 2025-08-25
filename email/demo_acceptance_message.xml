@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<msg>
+<subject>
+#clientSubName#
+</subject>
+ 
+<body>
+#br#
+#br#
+
+The below link has been accepted for support commencement.
+ 
+#br#
+#br#
+</body> 
+</msg>

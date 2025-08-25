@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<msg>
+<subject>
+#clientSubName#
+</subject>
+
+<body>
+#br#
+#br#
+
+Fusion IP Address request has been fulfilled.
+#br#
+#br#
+WAN IP : #wan_ip#
+#br#
+LAN IP : #lan_ip#
+#br#
+#br#
+</body>
+
+</msg>

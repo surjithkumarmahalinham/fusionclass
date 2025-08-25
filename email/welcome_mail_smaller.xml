@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<msg>
+<subject>
+Sify Project Welcome Letter
+</subject>
+
+<body>
+#start_font#
+#sb#Date : #eb# #date#,
+#br#
+#sb#Account#:#eb# #acNo#
+#br#
+#sb#Sify Order#:#eb# #sifyOrder#
+#br#
+#sb#Purchase Order Reference: #eb##purOrder#
+#br#
+#br# 
+#br# 
+#sb#Dear#eb# 	#varName#
+#br#
+#br#
+Thank you for your recent order. Sify appreciates the opportunity to support your business needs and it is our goal to provide industry-leading services. I, being the Service Delivery Manager assigned to your order and it is my responsibility to deliver as per the Technical specification mentioned on the Order
+#br#
+#br#
+A formal project closure would be done once the deliverables are met by validating the link performance details online guided by our Project Manager. An Installation report will be made available for a formal signoff. 
+#br# 
+#br# 
+Sify Support procedure and escalation chart will be submitted to the customer at this phase.
+#br#
+#br#
+#sb#Notes:#eb#
+#br#
+#br#
+#sul_disc#
+#sli#Project Guidelines document and site readiness checklist are attached for your reference.#eli#
+#br#
+#br#
+#sli#
+Project Communication: Any regular project communication can be addressed to the following email IDs. Apart from this, any escalations if required are welcome to Sify's management as per the attached escalation matrix.
+#eli#
+#br#
+#br#
+#eul#
+#sul_circle#
+#sli#nilesh.surve@sifycorp.com#eli#
+#br#
+#eul#
+#br#
+#br#
+Sify Service Delivery team requests your support for the successful completion of the project.
+#br#
+Once again we thank you for partnering with Sify and we appreciate your business and long term association.
+#br#
+#br#
+#sb#Thanks and Regards,#eb#
+#br#
+#br#
+#sdmName#
+#br#
+Service Delivery Manager
+#end_font#
+</body>
+</msg>

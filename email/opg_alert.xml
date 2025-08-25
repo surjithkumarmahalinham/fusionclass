@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<msg>
+<subject>
+#clientSubName#
+</subject>
+ 
+<body>
+#br#
+#br#
+
+#accept#.
+#br#
+Date : #ir_date#
+#br#
+Remarks : #opg_remark# 
+#br#
+#br#
+</body> 
+</msg>

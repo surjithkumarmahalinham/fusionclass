@@ -1,0 +1,383 @@
+<?php
+############################################################################
+# ORGANIZATION : SIFY TECHNOLOGIES LIMITED
+# DEVELOPED BY : KARUPPAIAH.R
+# DATE		   : WEDNESDAY, SEPTEMBER 23 2009
+# DESCRIPTION  : FUS_CONN_IMPL CLASS
+############################################################################
+include_once(ROOTPATH."db/oracledbobject.class.php");
+if (!defined("CONN_CUR_MODULE")) define("CONN_CUR_MODULE",'CONNECTIVITY-IMPL');
+
+class FUS_CONN_IMPL extends DBObject
+{
+
+	var $FCI_ID;
+	# START ERP ORDER RELATED ID
+	var $FCI_LINKID;
+	var $FCI_HEADER_ID;
+	var $FCI_LINE_ID;
+	var $FCI_LINE_TYPE_ID;
+	# END ERP ORDER RELATED ID
+	#START RM ASSIGN TO ENGINEER
+	var $FCI_RM_NAME;
+	var $FCI_RM_ASSIGNEDON;
+	var $FCI_RSDE_NAME;
+	var $FCI_REGION_ID;
+	var $FCI_ACTIVE_STATUS;
+	var $FCI_FLOW_STATUS;
+	var $FCI_RM_REMARKS;
+	var $FCI_PRIMARY_ID;
+	var $FCI_REG_DOMAIN;
+	#END RM ASSIGN TO ENGINEER
+
+	var $FCI_DOMAIN_NAME;
+	var $FCI_OWN_WANIPALLOC;
+	var $FCI_WANIP_SUBNET;
+	var $FCI_WANIP_DETAILS;
+	var $FCI_OWN_LANIPALLOC;
+	var $FCI_LANIP_SUBNET;
+	var $FCI_LANIP_DETAILS;
+	var $FCI_LASTMILE_ENCAP;
+	var $FCI_CPE_DNAME;
+	var $FCI_CPE_DMODEL;
+	var $FCI_SNMS_STRING;
+	var $FCI_MAIL_SERVIP;
+	var $FCI_SAP_IP;
+	var $FCI_WEBSERV_IP;
+	var $FCI_VOIPSERV_IP;
+	var $FCI_FTPSERV_IP1;
+	var $FCI_ROUTING_PRO;
+	var $FCI_OSPF_PROCID;
+	var $FCI_STATIC_PROCID;
+	var $FCI_COS_REQ;
+	var $FCI_HUBLOC_NAME;
+	var $FCI_NUM_SPOKE;
+	var $FCI_DC_SETUP_REQ;
+	var $FCI_DC_SITENAME;
+	var $FCI_DR_SETUP_REQ;
+	var $FCI_DR_SITENAME;
+	var $FCI_REG_HUBMAN;
+	var $FCI_DUAL_HOME;
+	var $FCI_PARTNER_NETW;
+	var $FCI_PARTNER_ORD;
+	var $FCI_NNI;
+	var $FCI_NNIIP;
+	var $FCI_DLCI;
+	var $FCI_VCID;
+	var $FCI_REMOTE_PEIP;
+
+	var $FCI_CREATED_BY;
+	var $FCI_CREATED_ON;
+	var $FCI_MODIFIED_BY;
+	var $FCI_MODIFIED_ON;
+	var $FCI_MANAGED_SERVICE;
+	var $FCI_SLA_TYPE;
+
+	var $FCI_PROJECTED_DATE;
+	var $FCI_PROJECTED_REMARKS;
+	var $FCI_LINK_ACTIVE_DATE;
+	var $FCI_LINK_ACTIVE_REMARKS;
+	var $FCI_PORTIR_DATE;
+	var $FCI_PORTIR_REMARKS;
+
+	var $FCI_PROJ_UPDATEDON;
+	var $FCI_LINKACT_UPDATEDON;
+	var $FCI_PORTIR_UPDATEDON;
+	var $MOVE_CPE_STATUS;
+	var $FCI_FTE_STATUS;
+	var $FCI_CNSE_CCS_STATUS;
+	var $FCI_IP_JUST_FILE;
+	var $FCI_IR_FILE_UPLOAD;
+	var $FCI_WEL_MAIL_STAT;
+	var $FCI_OPG_STATUS;
+	var $FCI_TRK_STATUS;
+	var $FCI_WAN_SUBNET;
+	var $FCI_LAN_SUBNET;
+	Var $FCI_LINK_UAT_FILE;
+
+	var $ConnlinkResult;// THIS VARIABLE USE FOR VIEW OBJECT CREATION
+
+	function FUS_CONN_IMPL($FCI_LINKID=null,$FCI_HEADER_ID=null)
+	{
+		parent::DBObject("FUS_CONN_IMPL", array("FCI_LINKID","FCI_HEADER_ID"));
+
+		$this->FCI_WEL_MAIL_STAT = 'N';
+
+		if (null != $FCI_LINKID && $FCI_HEADER_ID !=null)
+		{
+			$this->FCI_LINKID = $FCI_LINKID;
+			$this->FCI_HEADER_ID = $FCI_HEADER_ID;
+			$result = $this->Load($this->FCI_LINKID,$this->FCI_HEADER_ID);
+		}
+
+		return $result;
+	}
+
+	function Load($FCI_LINKID,$FCI_HEADER_ID)
+	{
+		if ($loadedcbcusers = $this->LoadByPK(array($FCI_LINKID,$FCI_HEADER_ID)))
+		{
+			$this->SetValuesToMembers($loadedcbcusers[0]);
+			return true;
+		}
+		else
+		{
+			return false;
+		}
+	}
+
+
+	function Insert()
+	{
+		$this->SetAllTableFields();
+		$insertedId = 0;
+
+		$success = $this->InsertRecord($this->GetValuesFromFields(), $insertedId);
+
+
+		//		if (!$success)	return false;
+		//
+		//		$this->FCI_LINKID = $insertedId;
+
+		return $success;
+	}
+
+
+	function Update($valuesArray=null)
+	{
+		$this->SetAllTableFields();
+		if (null == $valuesArray)  $valuesArray = $this->GetValuesFromFields();
+
+		$result = $this->UpdateByPK(array($this->FCI_LINKID,$this->FCI_HEADER_ID), $valuesArray, $rowsUpdated);
+
+		if (!$result) return false;
+
+		$this->Load($this->FCI_LINKID);
+
+		return $result;
+	}
+
+
+	function Delete($FCI_LINKID=null,$FCI_HEADER_ID=null)
+	{
+		if (null != $FCI_LINKID)
+		{
+			$result = $this->DeleteByPK(array($FCI_LINKID,$FCI_HEADER_ID),$rowsDeleted);
+
+
+			if (!$result) return false;
+			return $result;
+		}
+	}
+
+	function SetValuesToMembers($fieldValuePair)
+	{
+		foreach($fieldValuePair as $key => $value)
+		{
+			$this->$key = $value;
+		}
+	}
+
+
+	function SetAllTableFields()
+	{
+		if (null == $this->fieldsArray)
+		{
+			$this->fieldsArray = array("FCI_ID",
+			"FCI_LINKID",
+			"FCI_HEADER_ID",
+			"FCI_LINE_ID",
+			"FCI_LINE_TYPE_ID",
+			"FCI_RM_NAME",
+			"FCI_RM_ASSIGNEDON",
+			"FCI_RSDE_NAME",
+			"FCI_REGION_ID",
+			"FCI_ACTIVE_STATUS",
+			"FCI_FLOW_STATUS",
+			"FCI_RM_REMARKS",
+			"FCI_PRIMARY_ID",
+			"FCI_REG_DOMAIN",
+			"FCI_DOMAIN_NAME",
+			"FCI_OWN_WANIPALLOC",
+			"FCI_WANIP_SUBNET",
+			"FCI_WANIP_DETAILS",
+			"FCI_OWN_LANIPALLOC",
+			"FCI_LANIP_SUBNET",
+			"FCI_LANIP_DETAILS",
+			"FCI_LASTMILE_ENCAP",
+			"FCI_CPE_DNAME",
+			"FCI_CPE_DMODEL",
+			"FCI_SNMS_STRING",
+			"FCI_MAIL_SERVIP",
+			"FCI_SAP_IP",
+			"FCI_WEBSERV_IP",
+			"FCI_VOIPSERV_IP",
+			"FCI_FTPSERV_IP1",
+			"FCI_ROUTING_PRO",
+			"FCI_OSPF_PROCID",
+			"FCI_STATIC_PROCID",
+			"FCI_COS_REQ",
+			"FCI_HUBLOC_NAME",
+			"FCI_NUM_SPOKE",
+			"FCI_DC_SETUP_REQ",
+			"FCI_DC_SITENAME",
+			"FCI_DR_SETUP_REQ",
+			"FCI_DR_SITENAME",
+			"FCI_REG_HUBMAN",
+			"FCI_DUAL_HOME",
+			"FCI_PARTNER_NETW",
+			"FCI_PARTNER_ORD",
+			"FCI_NNI",
+			"FCI_NNIIP",
+			"FCI_DLCI",
+			"FCI_VCID",
+			"FCI_REMOTE_PEIP",
+			"FCI_CREATED_BY",
+			"FCI_CREATED_ON",
+			"FCI_MODIFIED_BY",
+			"FCI_MODIFIED_ON",
+			"FCI_MANAGED_SERVICE",
+			"FCI_SLA_TYPE",
+			"FCI_PROJECTED_DATE",
+			"FCI_PROJECTED_REMARKS",
+			"FCI_LINK_ACTIVE_DATE",
+			"FCI_LINK_ACTIVE_REMARKS",
+			"FCI_PORTIR_DATE",
+			"FCI_PORTIR_REMARKS",
+			"FCI_PROJ_UPDATEDON",
+			"FCI_LINKACT_UPDATEDON",
+			"FCI_PORTIR_UPDATEDON",
+			"MOVE_CPE_STATUS",
+			"FCI_CNSE_CCS_STATUS",
+			"FCI_FTE_STATUS",
+			"FCI_IP_JUST_FILE",
+			"FCI_IR_FILE_UPLOAD",
+			"FCI_WEL_MAIL_STAT",
+			"FCI_TRK_STATUS",
+			"FCI_OPG_STATUS",
+			"FCI_WAN_SUBNET",
+			"FCI_LAN_SUBNET",
+			"FCI_LINK_UAT_FILE",
+			"FCI_MPLS_NET");
+		}
+	}
+
+
+	function SetMemberValues($fieldValuesArray)
+	{
+		if (!empty($fieldValuesArray) > 0)
+		{
+			foreach ($fieldValuesArray as $field => $value)
+			{
+				$this->$field = $value;
+			}
+		}
+	}
+
+
+	# Getting the RSDE Engineer Details #
+	public function LoadByRSDE($regi_id)
+	{
+
+		//		$query = "SELECT c.FUA_LOGINNAME FROM FUS_GRP_MOD_USERMAPPING a, FUS_GROUP_MASTER b, FUS_USER_APPMASTER c WHERE a.FGMU_GROUP_ID=b.FGM_GID AND b.FGM_GNAME='CONNECTIVITY-RSDE' AND a.FGMU_USER_ID=c.FUA_USERID AND a.FGMU_STATUS='Y' AND b.FGM_GSTATUS='Y' AND c.FUA_STATUS='Y' AND C.FUA_REGION IN('".$regi_id."')";
+		$query = "SELECT FREM_ENG_NAME FROM FUS_REGIONAL_ENG_MAP WHERE FREM_STATUS = 'Y' AND FREM_MANAGER_NAME = '".$regi_id."'";
+		return DB::ExecuteQuery($query);
+	}
+
+	public function LoadLinkID($type,$link_id){
+
+		if($type == 'Primary'){
+			//SELECT LINK_ID
+			$query 		= "SELECT LINK_ID,HEADER_ID FROM FUS_LINK_CONNECTIVITY WHERE LINK_TYPE='".$type."' AND  LINK_ID='".$link_id."' AND LINK_MOVED_FROM_ERP IS NULL";
+		}else if($type == 'Secondary' ||  $type == 'Tertiary') {
+			//SELECT LINK_ID
+			$query 		= "SELECT LINK_ID,HEADER_ID FROM FUS_LINK_CONNECTIVITY WHERE LINK_TYPE='".$type."' AND PRIMARY_LINK_ID='".$link_id."' AND LINK_MOVED_FROM_ERP IS NULL";
+		}else{
+			//SELECT USER ID
+			$query 		= "SELECT LINK_ID,HEADER_ID FROM FUS_LINK_CONNECTIVITY WHERE  PRIMARY_LINK_ID='".$link_id."' AND LINK_MOVED_FROM_ERP ='Y'";
+		}
+		$res = DB::ExecuteQuery($query);
+		return   $res;
+	}
+
+	public function LoadUser($link_id){
+
+		$query 		= "SELECT FCI_RSDE_NAME FROM FUS_CONN_IMPL WHERE  FCI_LINKID='".$link_id."' AND FCI_ACTIVE_STATUS ='Y'";
+
+		$res = DB::ExecuteQuery($query);
+		return   $res[0]['FCI_RSDE_NAME'];
+	}
+
+	// FUS_LINK_CONNECTIVITY VIEW FUNCTION
+	public function VIEW_RESULT($link_id,$header_id){
+
+		$query 		= "SELECT * FROM FUS_LINK_CONNECTIVITY WHERE  LINK_ID='".$link_id."' AND HEADER_ID='".$header_id."'";
+		$res = DB::ExecuteQuery($query);
+
+		########################################################################
+		//ADD SEPECIAL COMMENTS
+		$querySpecial 	 ="SELECT DISTINCT(OL.LINE_ID),OL.ORDERED_ITEM,OL.CUSTOMER_JOB FROM ";
+		$querySpecial 	.="SIFY_ORDER_HEADER_VIEW OH,SIFY_ORDER_LINE_VIEW OL,SIFY_ORDER_LINES_ALL AL ";
+		$querySpecial 	.="WHERE OH.HEADER_ID=OL.HEADER_ID AND OL.LINE_ID=AL.LINE_ID ";
+		$querySpecial 	.="AND OL.LINE_TYPE_ID=AL.LINE_TYPE_ID AND AL.LINK_ID='".$link_id."' AND OH.HEADER_ID='".$header_id."' AND OL.ORDERED_ITEM LIKE '%RC-BWC'";
+
+		$resSpecial = DB::ExecuteQuery($querySpecial);
+
+		$cnt = count($resSpecial);
+		$arrS = array();
+
+		for($i=0;$i<$cnt;$i++){
+
+			$arrS[] = substr($resSpecial[$i]['CUSTOMER_JOB'],18,13);
+
+		}
+		########################################################################
+
+		foreach ($res[0] as $akey => $aval) {
+
+			$this->ConnlinkResult->{$akey} = (is_null($aval) ? "N/A" : $aval);
+		}
+
+		$this->ConnlinkResult->{'SPL_CMD'} =  ($cnt > 0)  ? implode(",",$arrS) : "N/A";
+
+		return 	$this->ConnlinkResult;
+	}
+
+
+	#############################################################################
+	#RSDM DASH BOARD VIEW RELATED SEARCH FUNCTION
+	#############################################################################
+	public function unAssignSearch($region,$custName,$activity,$userName){
+
+		if('Southern-TN' == $region) {
+
+			$query = "SELECT LINK_ID,HEADER_ID,CUSTOMER_NAME,CITY,LINK_TYPE,ACTIVITY,LINK_LAST_MILE,CUSTOMER_NO FROM FUS_LINK_CONNECTIVITY WHERE
+			  	  LINK_MOVED_FROM_ERP IS NULL AND (REGION_NAME = '$region' OR REGION_NAME = 'Southern-KL')  
+			      AND CUSTOMER_NAME LIKE '".strtoupper($custName)."%' AND ACTIVITY LIKE '".$activity."%'";
+		}else{
+
+			$query = "SELECT LINK_ID,HEADER_ID,CUSTOMER_NAME,CITY,LINK_TYPE,ACTIVITY,LINK_LAST_MILE,CUSTOMER_NO FROM FUS_LINK_CONNECTIVITY WHERE
+			  	  LINK_MOVED_FROM_ERP IS NULL AND UPPER(REGION_NAME) LIKE UPPER('".$region."%') 
+			      AND CUSTOMER_NAME LIKE '".strtoupper($custName)."%' AND ACTIVITY LIKE '".$activity."%'";	
+
+		}
+
+
+		$res = DB::ExecuteQuery($query);
+
+		return $res;
+
+	}
+	public function AssignSearch($logName,$custName){
+
+		$query = "SELECT LINK_ID,HEADER_ID,CUSTOMER_NAME,CITY,LINK_TYPE,ACTIVITY,LINK_LAST_MILE,CUSTOMER_NO FROM FUS_CONN_IMPL A JOIN FUS_LINK_CONNECTIVITY B ON A.FCI_LINKID = B.LINK_ID AND A.FCI_HEADER_ID = B.HEADER_ID
+			  	AND FCI_RM_NAME ='".$logName."' AND  CUSTOMER_NAME LIKE '".strtoupper($custName)."%' AND  LINK_MOVED_FROM_ERP ='Y'";
+
+		$res = DB::ExecuteQuery($query);
+
+		return $res;
+
+	}
+
+}
+?>

@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<msg>
+<subject>
+#clientSubName#
+</subject>
+<body>
+The request raised for the below mentioned customer has been Resolved as - #sb##response##eb#
+#br#
+#br# 
+Feasibility request completed by 	: #sb##wsg_name##eb#
+#br#
+#br# 
+Feasibility request completed Date 	: #sb##wsg_date##eb#
+#br#
+#br# 
+#remarks#
+#br#
+#br#
+</body>
+
+</msg>

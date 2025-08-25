@@ -1,0 +1,49 @@
+<?xml version='1.0' standalone='yes'?>
+<locale language="en" country="us">
+	<date-time>
+		<date-time-format>m/d/Y g:i A</date-time-format>
+		<date-format>m/d/Y</date-format>
+		<time-format>g:i A</time-format>
+	</date-time>
+	<vocabulary>	 
+		   
+		<section name='common'>
+	 	 	<word key="feature_not_available">This feature is not available to you</word>
+			<word key='invalid_phone'>Invalid Phone</word>
+			<word key='atleast_one_phone'>At least one Phone No.</word>
+			<word key='invalid_office'>Invalid Office Phone</word>
+			<word key='invalid_home_phone'>Invalid Home Phone</word>
+			<word key='invalid_cell_phone'>Invalid Cell Phone</word>
+			<word key="invalid_website">Invalid Company website</word>
+			<word key='invalid_fax'>Invalid Fax</word>
+			<word key='invalid_cell'>Invalid Cell</word>		 
+			<word key='ven_name'>Vendor Name</word>
+			<word key='contact_name'>Contact Name</word>
+			<word key='contact_f_name'>First Name</word>
+			<word key='contact_l_name'>Last Name</word>
+			<word key='all_permsn'>All</word>
+			<word key='restrict_permsn'>Restricted</word>
+			<word key='none_permsn'>None</word>
+			<word key='company_name'>Company Name</word>			 
+			<word key='address'>Address</word> 		 
+			<word key='invalid_url'>Invalid Website</word>			 
+			<word key='email'>Email</word>			 
+			<word key='password'>Password</word> 
+			<word key="forgot_password">Forgot Password?</word>
+		</section> 
+		<section name='login'>
+			<word key='user_name'>Username</word>
+			<word key='password'>Password</word>
+			<word key='invalid_user'>Invalid UserName or Password</word>
+			<word key='username_required'>User Name and Password Cannot be empty</word>
+			<word key='registration'>Registration</word>
+			<word key='login_member'>Login or Become member</word>
+		</section>
+		<section name="caf">
+			<word key="express_conn">ExpressConnect - Service Order Form (SOF)</word>			
+			<word key="sift_info">Site Information:</word>			
+		</section>
+		 
+	</vocabulary>
+	
+</locale>

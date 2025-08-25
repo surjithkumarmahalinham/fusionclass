@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<msg>
+<subject>
+#clientSubName#
+</subject>
+<body>
+#statusMSG#
+#br#
+#br#
+#assignedBy#
+#br#
+#br#
+#assignedDate#
+#br#
+#br#
+</body>
+</msg>

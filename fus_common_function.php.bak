@@ -1,0 +1,224 @@
+<?php
+############################################################################
+# ORGANIZATION : SIFY TECHNOLOGIES LIMITED
+# DEVELOPED BY : KARUPPAIAH.R
+# DATE		   : FRIDAY, SEB 11 2009
+# DESCRIPTION  : COMMON FUNCTION
+############################################################################
+
+//$req = $_SERVER['REQUEST_URI'];
+//$cadena = explode("?", $req);
+//$mi_url = $cadena[0];
+//$resto = $cadena[1];
+//
+//// here you can put your suspicions chains at your will. Just be careful of
+//// possible coincidences with your URL's variables and parameters
+//$inyecc='/script|http|<|>|%3c|%3e|SELECT|UNION|UPDATE|AND|exe|exec|INSERT|tmp/i';
+//
+////  detecting
+//if (preg_match($inyecc, $resto)) {
+//
+//   // make something, in example send an e-mail alert to administrator
+//   $ip = $HTTP_SERVER_VARS["HTTP_CLIENT_IP"];
+//   $forwarded = $HTTP_SERVER_VARS["HTTP_X_FORWARDED_FOR"];
+//   $remoteaddress = $HTTP_SERVER_VARS["REMOTE_ADDR"];
+//
+//   $message = "attack injection in $mi_url \n\nchain: $resto \n\n
+//   from: (ip-forw-RA):- $ip - $forwarded - $remoteaddress\n\n
+//   --------- end --------------------";
+//
+//   mail("youremail@email.com", "Attack injection", $message,
+//   "From: host@{$_SERVER['SERVER_NAME']}", "-fwebmaster@{$_SERVER['SERVER_NAME']}");
+//
+//   // message and kill execution
+//   echo 'illegal url';
+//   die();
+//}
+
+
+class jTimer
+{
+	var $starttime;
+	var $stoptime;
+
+	var $running = false;
+	public function debug()
+	{
+		$stopt = $this->stoptime;
+		$startt = $this->starttime;
+
+		$stime = $stopt - $startt;
+		echo("<table>");
+		echo("<tr><td>Start Time: </td><td>$startt</td></tr>");
+		echo("<tr><td>Stop Time: </td><td>$stopt</td></tr>");
+		echo("<tr><td>Time: </td><td>$stime</td></tr>");
+		echo("</table>");
+	}
+
+	public function start()
+	{
+		$running = true;
+		$timeparts = explode(" ",microtime());
+
+
+		$this->starttime = $timeparts[1].substr($timeparts[0],1);
+	}
+
+	public function gettime()
+	{
+		$stopt = $this->stoptime;
+		$startt = $this->starttime;
+
+		$utime = $stopt - $startt;;
+		return $utime;
+	}
+
+	public function stop()
+	{
+		$running = false;
+
+		$timeparts = explode(" ",microtime());
+		$this->stoptime = $timeparts[1].substr($timeparts[0],1);
+	}
+
+	public function returntime()
+	{
+		$stopt = $this->stoptime;
+		$startt = $this->starttime;
+
+		$utime = $stopt - $startt;;
+		echo $utime;
+	}
+
+}
+######################################################INCLUDE TABLE CLASSES END ################
+//COMMON DEBUG FUNCTION - KARU
+function print_a( $TheArray )
+{ // Note: the function is recursive
+	echo "<table border=1>";
+
+	$Keys = array_keys( $TheArray );
+	foreach( $Keys as $OneKey )
+	{
+		echo "<tr>";
+		echo "<td bgcolor='#ffcc66' width='20px'>";
+		echo "";
+		echo "</td> ";
+		$Limit = 0;
+		foreach( $TheArray[$OneKey] as $k =>$value )
+		{
+			if($OneKey == 0){
+				echo "<td bgcolor='#ffcc66' width='400px'>";
+				echo "$k";
+				echo "</td> ";
+			}
+
+
+		}
+		echo "</tr>";
+		echo "<tr bgcolor='#eeeeee'>";
+		echo "<td bgcolor='#ffcc66' width='20px'>";
+		echo "<B>" . $OneKey . "</B>";
+		echo "</td> ";
+
+		//		echo "<td bgcolor='#C4C2A6' width='400px'>";
+		if (is_array($TheArray[$OneKey]) ){
+
+			foreach( $TheArray[$OneKey] as $k =>$value )
+			{
+				echo "<td bgcolor='#eeeeee' width='15%'>";
+				echo "$value";
+				echo "</td> ";
+
+			}
+
+			//			print_r($TheArray[$OneKey]);
+
+		}
+
+		echo "</tr> ";
+	}
+	echo "</table> ";
+}
+
+function print_pre($array){
+	echo "<table style='color:red;width:400px;background-color:#eee'><tr><td><pre>";
+	print_r($array);
+	echo "</pre></td></tr></table>";
+
+}
+
+
+
+function oracleaddslashes($str){
+
+	$val1 =  str_replace("'", "''", $str);	 
+	$val2 =  str_replace('"', '"', $val1);
+	$val3 =  str_replace('`', '', $val2);  
+	
+	return  $val3; 
+}
+
+
+######################################################INCLUDE TABLE CLASSES END ################
+//ERROR HANDLING - KARUPPAIAH.R
+
+//set_error_handler('errorHandler');
+
+function StackTraceErrorHandler($errno, $errstr, $errfile,$errline, $errcontext) {
+	$error_msg = " $errstr occured in <b>$errfile</b> on line $errline [" . date("Y-m-d H:i:s") . ']';
+	$halt_script = true;
+	switch($errno){
+		case 2048: return; //depricated we have lots of these ignore them
+		case E_USER_NOTICE:
+		case E_NOTICE:
+			$halt_script = false;
+			$type = 'Notice';
+			break;
+		case E_USER_WARNING:
+		case E_COMPILE_WARNING:
+		case E_CORE_WARNING:
+		case E_WARNING:
+
+			$halt_script = false;
+			$type = "Warning";
+			break;
+
+		case E_USER_ERROR:
+		case E_COMPILE_ERROR:
+		case E_CORE_ERROR:
+		case E_ERROR:
+
+			$type = "Fatal Error";
+			break;
+
+		case E_PARSE:
+
+			$type = "Parse Error";
+			break;
+
+		default:
+			//don't know what it is might not be so bad
+			$halt_script = false;
+			$type = "Unknown Error ($errno)";
+			break;
+	}
+	$error_msg = '<b>'.$type.'</b>:' . $error_msg;
+	echo $error_msg;
+	//display_stack_trace();
+	if($halt_script){
+		exit -1;
+	}
+ 
+}
+
+function DateFormat($dateFormat){
+
+	$dateval = strtotime($dateFormat);
+	return date('j-M-y',$dateval);
+
+}
+
+
+######################################################INCLUDE TABLE CLASSES END ################
+?>

@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<msg>
+<subject>
+#clientSubName#
+</subject>
+
+<body>
+#br#
+#br#
+The below mentioned customer has been assigned to You.
+#br#
+#br#
+</body>
+
+</msg>
